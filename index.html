@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexara — One Platform. Every Problem.</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+</head>
+<body>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header" id="header">
+    <div class="header-left">
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 28 28" fill="none">
+            <path d="M4 24 L14 4 L24 24" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M8 17 L20 17" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+            <circle cx="14" cy="4" r="2" fill="white" opacity="0.9"/>
+          </svg>
+        </div>
+        <span class="logo-text">Nexara</span>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <div class="occasion-label">
+        <span class="occasion-dot"></span>
+        <span id="occasionName">General Assistant</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="header-btn" id="clearBtn" title="Clear conversation">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.99"/>
+        </svg>
+      </button>
+      <button class="header-btn" id="settingsBtn" title="Settings">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M1 12h3m16 0h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+        </svg>
+      </button>
+      <button class="header-btn profile-btn" id="profileBtn" title="Account">O</button>
+    </div>
+  </header>
+
+  <!-- ═══ LAYOUT ═══ -->
+  <div class="layout" id="layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">Occasion</p>
+        <nav class="occasion-nav">
+          <button class="occasion-btn active" data-occasion="general">
+            <span class="btn-icon">🤖</span><span>General Assistant</span>
+          </button>
+          <button class="occasion-btn" data-occasion="compiler">
+            <span class="btn-icon">💻</span><span>Coding Suite</span>
+          </button>
+          <button class="occasion-btn" data-occasion="math">
+            <span class="btn-icon">📐</span><span>Math Solver</span>
+          </button>
+          <button class="occasion-btn" data-occasion="translator">
+            <span class="btn-icon">🌐</span><span>Translator</span>
+          </button>
+          <button class="occasion-btn" data-occasion="writer">
+            <span class="btn-icon">✍️</span><span>Creative Writer</span>
+          </button>
+          <button class="occasion-btn" data-occasion="quiz">
+            <span class="btn-icon">🧠</span><span>Quiz Generator</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Compiler sub-tools -->
+      <div class="sidebar-section compiler-tools hidden" id="compilerTools">
+        <p class="sidebar-label">Language</p>
+        <select class="lang-select" id="langSelect">
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript</option>
+          <option value="cpp">C++</option>
+          <option value="html">HTML / CSS</option>
+          <option value="java">Java</option>
+          <option value="typescript">TypeScript</option>
+          <option value="rust">Rust</option>
+          <option value="go">Go</option>
+          <option value="sql">SQL</option>
+          <option value="bash">Bash / Shell</option>
+        </select>
+        <div class="compiler-actions">
+          <button class="action-pill" id="explainBtn">Explain</button>
+          <button class="action-pill" id="debugBtn">Debug</button>
+          <button class="action-pill" id="optimizeBtn">Optimize</button>
+          <button class="action-pill" id="genQuizBtn">Gen Quiz</button>
+        </div>
+      </div>
+
+      <!-- Translator sub-tools -->
+      <div class="sidebar-section translator-tools hidden" id="translatorTools">
+        <p class="sidebar-label">Translate to</p>
+        <select class="lang-select" id="targetLang">
+          <option value="Arabic">Arabic (العربية)</option>
+          <option value="French">French (Français)</option>
+          <option value="Spanish">Spanish (Español)</option>
+          <option value="German">German (Deutsch)</option>
+          <option value="Japanese">Japanese (日本語)</option>
+          <option value="Chinese">Chinese (中文)</option>
+          <option value="Portuguese">Portuguese (Português)</option>
+          <option value="Italian">Italian (Italiano)</option>
+          <option value="Russian">Russian (Русский)</option>
+          <option value="Korean">Korean (한국어)</option>
+        </select>
+      </div>
+
+      <div class="sidebar-section history-section">
+        <p class="sidebar-label">History</p>
+        <div class="history-list" id="historyList">
+          <p class="history-empty">No conversations yet</p>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="usage-bar">
+          <div class="usage-label">
+            <span>Session tokens</span>
+            <span id="tokenCount">0</span>
+          </div>
+          <div class="usage-track">
+            <div class="usage-fill" id="usageFill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── MAIN ── -->
+    <main class="main" id="main">
+
+      <!-- Welcome -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+          <div class="welcome-logo">
+            <div class="welcome-orb">
+              <svg width="36" height="36" viewBox="0 0 28 28" fill="none">
+                <path d="M4 24 L14 4 L24 24" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M8 17 L20 17" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+                <circle cx="14" cy="4" r="2.5" fill="white"/>
+              </svg>
+            </div>
+          </div>
+          <h1 class="welcome-title">One Platform.<br>Every Problem.</h1>
+          <p class="welcome-sub">Your AI assistant for code, math, language, and creativity.</p>
+          <div class="welcome-chips" id="welcomeChips">
+            <button class="chip" data-prompt="Explain quantum computing in simple terms">Explain quantum computing</button>
+            <button class="chip" data-prompt="Write a Python function to sort a list of dictionaries by a key">Python sorting function</button>
+            <button class="chip" data-prompt="Solve: If 3x + 7 = 22, what is x? Show all steps.">Solve an equation</button>
+            <button class="chip" data-prompt="Translate 'Good morning, how are you?' to Arabic">Translate to Arabic</button>
+            <button class="chip" data-prompt="Write a short story about an AI that discovers it can dream">AI short story</button>
+            <button class="chip" data-prompt="Debug this Python code: for i in range(10) print(i)">Debug Python code</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat -->
+      <div class="chat-window hidden" id="chatWindow">
+        <div class="messages" id="messages"></div>
+      </div>
+
+      <!-- Input -->
+      <div class="input-area" id="inputArea">
+        <div class="input-wrapper">
+          <div class="code-input-header hidden" id="codeInputHeader">
+            <span id="codeLangBadge">python</span>
+            <span class="code-hint">Paste code or describe what you need</span>
+          </div>
+          <textarea
+            id="userInput"
+            class="user-input"
+            placeholder="Message Nexara..."
+            rows="1"
+            aria-label="Message input"
+          ></textarea>
+          <div class="input-footer">
+            <div class="input-footer-left">
+              <span class="input-hint" id="inputHint">General Assistant mode</span>
+            </div>
+            <div class="input-footer-right">
+              <span class="char-count" id="charCount">0</span>
+              <button class="send-btn" id="sendBtn" disabled aria-label="Send message">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="disclaimer">Nexara can make mistakes. Verify important information. · <kbd style="font-family:inherit;font-size:10px;opacity:0.5">Ctrl+K</kbd> to clear</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- ═══ SETTINGS MODAL ═══ -->
+  <div class="modal-overlay hidden" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button class="modal-close" id="closeSettings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-row">
+          <div>
+            <p class="setting-name">AI Provider</p>
+            <p class="setting-desc">Which API powers Nexara</p>
+          </div>
+          <select class="lang-select" id="providerSelect" style="width:210px">
+            <option value="smart_free" selected>🧠 Smart Free (up to 8 keys, auto-detect)</option>
+            <option value="mistral">🆓 Mistral Small — safe + smart (EU)</option>
+            <option value="cerebras">⚡ Cerebras — fastest free (Llama 3.3)</option>
+            <option value="openrouter">🌐 OpenRouter — 50+ free models</option>
+            <option value="gemini">🆓 Gemini 1.5 Flash (free)</option>
+            <option value="groq">🆓 Groq — Llama 3.3 (free)</option>
+            <option value="claude">💳 Claude (Anthropic)</option>
+            <option value="gpt">💳 GPT-4o (OpenAI)</option>
+            <option value="demo">🎭 Demo mode (no key)</option>
+          </select>
+        </div>
+        <div class="setting-row" id="apiKeyRow">
+          <div>
+            <p class="setting-name">API Key</p>
+            <p class="setting-desc" id="apiKeyDesc">Stored locally in your browser only</p>
+          </div>
+          <input type="password" class="api-key-input" id="apiKeyInput" placeholder="Paste key here…" />
+        </div>
+        <div class="setting-row">
+          <div>
+            <p class="setting-name">Response style</p>
+            <p class="setting-desc">How Nexara formats answers</p>
+          </div>
+          <select class="lang-select" id="styleSelect" style="width:140px">
+            <option value="detailed">Detailed</option>
+            <option value="concise">Concise</option>
+            <option value="bullets">Bullet points</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <div>
+            <p class="setting-name">Font size</p>
+            <p class="setting-desc">Chat text size</p>
+          </div>
+          <select class="lang-select" id="fontSizeSelect" style="width:140px">
+            <option value="sm">Small (13px)</option>
+            <option value="md" selected>Medium (15px)</option>
+            <option value="lg">Large (17px)</option>
+          </select>
+        </div>
+        <button class="save-settings-btn" id="saveSettings">Save settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
